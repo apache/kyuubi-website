@@ -37,6 +37,17 @@ One paragraph summary goes here. Don't need nuts-and-bolts detail, just enough f
 - **Issue Announced**:
 -->
 
+## [CVE-2026-86266](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86266) LDAP authentication access-restriction bypass
+
+Apache Kyuubi does not properly escape LDAP special characters in usernames. A user with valid credentials can bypass the configured LDAP access restriction and obtain a session that should have been denied. This issue applies to deployments that use LDAP authentication in bind-user mode together with an access restriction configured via `kyuubi.authentication.ldap.customLDAPQuery` or `kyuubi.authentication.ldap.groupFilter`.
+
+- **Versions affected**: 1.7.0 to 1.12.0
+- **Fixed versions**: 1.12.1, 1.13.0
+- **Impact**: privilege escalation
+- **Reporter**: MopMonk AI, Andrew Rukin (Arenadata), CyberLeo
+- **Reported Date**: 2026/08/13
+- **Issue Announced**: 2027/01/01 ([dev@kyuubi](https://lists.apache.org/thread/tlprj6ocpcg3ozqyd87o7qgg9mhk4kfh))
+
 ## [CVE-2026-81863](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-81863) Incomplete Spark path config list lets an authenticated user read the server's local files
 
 Apache Kyuubi Server has a list of Spark configs whose values are validated against `kyuubi.session.local.dir.allow.list`, however, the list had been incomplete. Any client who can access Apache Kyuubi Server via Kyuubi frontend protocols can read Kyuubi Server's local files.
