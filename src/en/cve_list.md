@@ -37,6 +37,17 @@ One paragraph summary goes here. Don't need nuts-and-bolts detail, just enough f
 - **Issue Announced**:
 -->
 
+## [CVE-2026-81863](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-81863) Incomplete Spark path config list lets an authenticated user read the server's local files
+
+Apache Kyuubi Server has a list of Spark configs whose values are validated against `kyuubi.session.local.dir.allow.list`, however, the list had been incomplete. Any client who can access Apache Kyuubi Server via Kyuubi frontend protocols can read Kyuubi Server's local files.
+
+- **Versions affected**: 1.6.0 to 1.12.0
+- **Fixed versions**: 1.12.1, 1.13.0
+- **Impact**: privilege escalation
+- **Reporter**: n0mi1k, CyberLeo
+- **Reported Date**: 2026/08/10
+- **Issue Announced**: 2027/01/01 ([dev@kyuubi](https://lists.apache.org/thread/1z150p7s9sxsg37owd848tlltgm2zr9t))
+
 ## [CVE-2026-62391](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-62391) kyuubi.session.local.dir.allow.list bypass via unprefixed Spark file-conf aliases
 
 The security fix for CVE-2025-66518 is incomplete. Any client who can access to Apache Kyuubi Server via Kyuubi frontend protocols can
