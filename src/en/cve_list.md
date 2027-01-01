@@ -37,6 +37,17 @@ One paragraph summary goes here. Don't need nuts-and-bolts detail, just enough f
 - **Issue Announced**:
 -->
 
+## [CVE-2026-102617](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-102617) Remote code execution in the Hive JDBC driver
+
+When establishing a connection, the Apache Kyuubi Hive JDBC driver reconstructs server-reported exceptions from class names supplied by the remote server, loading and initializing those classes without first verifying their expected type. Successful exploitation could result in arbitrary code execution in the client JVM.
+
+- **Versions affected**: 1.6.0 to 1.12.0
+- **Fixed versions**: 1.12.1, 1.13.0
+- **Impact**: remote code execution
+- **Reporter**: Fushuling, RacerZ
+- **Reported Date**: 2026/08/14
+- **Issue Announced**: 2027/01/01 ([dev@kyuubi](https://lists.apache.org/thread/cjtntj2c3t3v87ncph2lr0dtzqm7hk33))
+
 ## [CVE-2026-86266](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2026-86266) LDAP authentication access-restriction bypass
 
 Apache Kyuubi does not properly escape LDAP special characters in usernames. A user with valid credentials can bypass the configured LDAP access restriction and obtain a session that should have been denied. This issue applies to deployments that use LDAP authentication in bind-user mode together with an access restriction configured via `kyuubi.authentication.ldap.customLDAPQuery` or `kyuubi.authentication.ldap.groupFilter`.
